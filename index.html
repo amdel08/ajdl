@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJDL FITNESS | Work Hard, Party Harder</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">AJDL<span>FITNESS</span></div>
+    <ul class="nav-links">
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#run-clubs">Run Clubs</a></li>
+      <li><a href="#merch">Merch</a></li>
+      <li><a href="#portal" onclick="showPortal()">Member Portal</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Open Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+      </button>
+      <button class="btn btn-primary" onclick="openModal('signup')">Join Now</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>NO JUDGMENTS.<br>JUST RESULTS.</h1>
+      <p>Sweat, vibe, and level up with club-style fitness, run clubs, and high-energy group workouts.</p>
+      <div class="hero-btns">
+        <a href="#classes" class="btn btn-primary">Book a Class</a>
+        <a href="#run-clubs" class="btn btn-secondary">Find a Run Club</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="classes" class="section">
+    <h2 class="section-title">CLASS SCHEDULE</h2>
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterClasses('all')">All</button>
+      <button class="tab-btn" onclick="filterClasses('aerobics')">Aerobics</button>
+      <button class="tab-btn" onclick="filterClasses('lifting')">Weight Lifting</button>
+      <button class="tab-btn" onclick="filterClasses('hiit')">HIIT / Cardio</button>
+    </div>
+
+    <div class="cards-grid" id="class-grid">
+      <div class="card class-card" data-category="aerobics">
+        <div class="card-tag">Aerobics</div>
+        <h3>Neon Cardio Dance</h3>
+        <p>High-energy cardio synced to live DJ beats.</p>
+        <div class="card-footer">
+          <span>Mon & Wed • 6:00 PM</span>
+          <button class="btn btn-sm" onclick="bookItem('Neon Cardio Dance', 'Mon & Wed • 6:00 PM')">Book</button>
+        </div>
+      </div>
+
+      <div class="card class-card" data-category="lifting">
+        <div class="card-tag">Weight Lifting</div>
+        <h3>Heavy Metal Pump</h3>
+        <p>Pure strength training designed to build raw power.</p>
+        <div class="card-footer">
+          <span>Tue & Thu • 7:00 AM</span>
+          <button class="btn btn-sm" onclick="bookItem('Heavy Metal Pump', 'Tue & Thu • 7:00 AM')">Book</button>
+        </div>
+      </div>
+
+      <div class="card class-card" data-category="hiit">
+        <div class="card-tag">HIIT</div>
+        <h3>After-Dark Burn</h3>
+        <p>Interval training under club lighting. High sweat, max calorie burn.</p>
+        <div class="card-footer">
+          <span>Fri • 8:00 PM</span>
+          <button class="btn btn-sm" onclick="bookItem('After-Dark Burn', 'Fri • 8:00 PM')">Book</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="run-clubs" class="section dark-bg">
+    <h2 class="section-title">AJDL RUN CLUBS</h2>
+    <p class="section-subtitle">Pound the pavement together. All paces welcome.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Downtown Night Striders</h3>
+        <p><strong>Pace:</strong> 8:00 - 10:00 min/mile</p>
+        <p><strong>Distance:</strong> 5K</p>
+        <p><strong>Meeting Point:</strong> Main Gym Entrance</p>
+        <div class="card-footer">
+          <span>Tuesdays • 7:30 PM</span>
+          <button class="btn btn-secondary btn-sm" onclick="bookItem('Downtown Night Striders', 'Tuesdays • 7:30 PM')">Join Club</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Weekend Coffee & 10K</h3>
+        <p><strong>Pace:</strong> Casual / Open</p>
+        <p><strong>Distance:</strong> 10K</p>
+        <p><strong>Meeting Point:</strong> City Park Fountain</p>
+        <div class="card-footer">
+          <span>Saturdays • 8:00 AM</span>
+          <button class="btn btn-secondary btn-sm" onclick="bookItem('Weekend Coffee & 10K', 'Saturdays • 8:00 AM')">Join Club</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="merch" class="section">
+    <h2 class="section-title">OFFICIAL MERCH</h2>
+    <div class="cards-grid">
+      <div class="card merch-card">
+        <img src="Gemini_Generated_Image_1uhfgy1uhfgy1uhf.png" alt="AJDL Club Edition Oversized Hoodie" class="merch-img">
+        <h3>Club Edition Oversized Hoodie</h3>
+        <p class="price">$65.00</p>
+        <button class="btn btn-primary btn-sm" onclick="addToCart('AJDL Hoodie', 65.00)">Add to Cart</button>
+      </div>
+
+      <div class="card merch-card">
+        <img src="Gemini_Generated_Image_kh0854kh0854kh08.png" alt="AJDL Neon Dri-Fit Performance Tee" class="merch-img">
+        <h3>Neon Dri-Fit Performance Tee</h3>
+        <p class="price">$35.00</p>
+        <button class="btn btn-primary btn-sm" onclick="addToCart('AJDL Performance Tee', 35.00)">Add to Cart</button>
+      </div>
+
+      <div class="card merch-card">
+        <img src="Gemini_Generated_Image_iq4pq7iq4pq7iq4p.png" alt="AJDL Insulated Shaker Bottle" class="merch-img">
+        <h3>Insulated Shaker Bottle (32oz)</h3>
+        <p class="price">$22.00</p>
+        <button class="btn btn-primary btn-sm" onclick="addToCart('AJDL Shaker Bottle', 22.00)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items-list">
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span>$<span id="cart-total">0.00</span></span>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="alert('Proceeding to checkout!')">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="portal-modal">
+    <div class="modal portal-modal">
+      <button class="close-btn" onclick="closePortal()">&times;</button>
+      <h2>MEMBER PORTAL</h2>
+      <p id="member-welcome">Welcome back, Athlete!</p>
+      
+      <div id="booked-classes-section">
+        <h3>Your Booked Classes & Clubs</h3>
+        <ul id="booked-classes-list" class="booked-list">
+        </ul>
+      </div>
+      
+      <div class="member-actions">
+        <button class="btn btn-sm btn-secondary" onclick="manageBookings()">Manage Bookings</button>
+        <button class="btn btn-sm btn-primary" onclick="closePortal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="signup-modal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('signup')">&times;</button>
+      <h2>Join AJDL Fitness</h2>
+      <p>Get unlimited access to classes, run clubs, and perks.</p>
+      <form onsubmit="handleSignUp(event)">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <select required>
+          <option value="" disabled selected>Select Membership Tier</option>
+          <option value="basic">Basic - $29/mo</option>
+          <option value="all-access">All-Access Club - $59/mo</option>
+          <option value="vip">VIP + Merch Pack - $89/mo</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-full">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 AJDL Fitness. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
